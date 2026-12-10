@@ -68,7 +68,7 @@ export default function HeroSection() {
                   <span className="text-xs text-gray-400 ml-2">AI Crop Analysis Interface</span>
                 </div>
                 <div className="aspect-[3/2] rounded-2xl bg-gradient-to-br from-emerald-900/50 to-gray-800/50 border border-gray-700/50 overflow-hidden">
-                  <img src="/hero.png" alt="AI Crop Analysis" className="w-full h-full object-cover" />
+                  <img src="/banner.webp" alt="AI Crop Analysis" className="w-full h-full object-cover" />
                 </div>
                 <div className="mt-2 p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
                   <div className="flex items-center gap-2 mb-1">
