@@ -74,7 +74,7 @@ export default function HeroSection() {
                   <div className="flex items-center gap-2 mb-1">
                                      
                   </div>
-                  <p className="text-sm text-emerald-200"><strong>AI-Powered Smart Agriculture Confidence:</strong> 97.3%</p>
+                  <p className="text-sm text-emerald-200"><strong>Smart Farming Solutions | Powered by Farmlyt AI</strong></p>
                  
                 </div>
               </div>
