@@ -7,6 +7,7 @@ import Skeleton from '../components/common/Skeleton';
 import PredictionProgress from '../components/common/PredictionProgress';
 import SEO from '../components/common/SEO';
 import NearbyShops from '../components/common/NearbyShops';
+import { getCropSlug, getSubSlug } from '../data/serviceSlugs';
 
 
 // {hllo}
@@ -72,7 +73,7 @@ const titleEndpoint = {
 };
 
 export default function SubCropDetail() {
-  const { id } = useParams();
+  const { id: idParam, categorySlug, itemSlug } = useParams();
   const [sub, setSub] = useState(null);
   const [loading, setLoading] = useState(true);
   const [file, setFile] = useState(null);
@@ -91,6 +92,7 @@ export default function SubCropDetail() {
   const [lightbox, setLightbox] = useState(null);
   const [showCamera, setShowCamera] = useState(false);
   const [cameraStream, setCameraStream] = useState(null);
+  const [categorySlugResolved, setCategorySlugResolved] = useState(categorySlug || '');
 
   const toggleSection = (key) => setExpandedSections((prev) => ({ ...prev, [key]: !prev[key] }));
 
@@ -116,22 +118,25 @@ export default function SubCropDetail() {
           api.farming.allCrops(),
         ]);
         const subs = subsRes.status === 'fulfilled' && Array.isArray(subsRes.value) ? subsRes.value : [];
-        const found = subs.find((s) => Number(s.id) === Number(id));
+        const found = itemSlug
+          ? subs.find((s) => getSubSlug(s.title) === itemSlug)
+          : subs.find((s) => Number(s.id) === Number(idParam));
         setSub(found || null);
         const allTips = tipsRes.status === 'fulfilled' && Array.isArray(tipsRes.value) ? tipsRes.value : [];
-        setTips(allTips.filter((t) => Number(t.crop_sub_id) === Number(id)));
+        setTips(allTips.filter((t) => Number(t.crop_sub_id) === Number(found?.id)));
         const allCrops = cropsRes.status === 'fulfilled' && Array.isArray(cropsRes.value) ? cropsRes.value : [];
         if (found) {
           const parent = allCrops.find((c) => Number(c.id) === Number(found.crop_id));
           setAgriTitle(parent?.agri_title || '');
           setAgriLinkId(parent?.agri_id || '');
+          setCategorySlugResolved(categorySlug || (parent ? getCropSlug(parent.title) : ''));
         }
       } finally {
         setLoading(false);
       }
     }
     fetch();
-  }, [id]);
+  }, [idParam, categorySlug, itemSlug]);
 
   if (!localStorage.getItem('token')) return <Navigate to="/login" replace />;
 
@@ -258,7 +263,7 @@ export default function SubCropDetail() {
     <div className="min-h-screen bg-emerald-50/30 dark:bg-emerald-950 mt-14">
       <SEO title={sub?.title || 'Crop Detail'} description={`Details about ${sub?.title || 'crop'} with AI-powered insights.`} url={window.location.pathname} noindex />
       <div className="max-w-5xl mx-auto px-4 py-8 space-y-6">
-        <Link to={sub?.crop_id && agriLinkId ? `/agriculture/${agriLinkId}/crop/${sub.crop_id}` : '/services'} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 border-emerald-200 dark:border-emerald-700 bg-white dark:bg-gray-800 text-[11px] font-medium text-emerald-700 dark:text-emerald-300 hover:bg-emerald-700 dark:hover:bg-emerald-200 hover:text-white dark:hover:text-emerald-700 hover:border-emerald-700 dark:hover:border-emerald-200 transition-all duration-200 mb-4 shadow-sm">
+        <Link to={categorySlugResolved ? `/services/${categorySlugResolved}` : '/services'} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 border-emerald-200 dark:border-emerald-700 bg-white dark:bg-gray-800 text-[11px] font-medium text-emerald-700 dark:text-emerald-300 hover:bg-emerald-700 dark:hover:bg-emerald-200 hover:text-white dark:hover:text-emerald-700 hover:border-emerald-700 dark:hover:border-emerald-200 transition-all duration-200 mb-4 shadow-sm">
           <ArrowLeft size={13} /> Back{agriTitle ? ` to ${agriTitle}` : ''}
         </Link>
 

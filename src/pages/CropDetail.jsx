@@ -6,6 +6,7 @@ import api from '../services/api';
 import Skeleton, { GridCardSkeleton } from '../components/common/Skeleton';
 import PredictionProgress from '../components/common/PredictionProgress';
 import SEO from '../components/common/SEO';
+import { getCropSlug, getSubSlug } from '../data/serviceSlugs';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
@@ -68,7 +69,7 @@ const soilInputFields = [
 ];
 
 export default function CropDetail() {
-  const { agriId, cropId } = useParams();
+  const { agriId: agriIdParam, cropId: cropIdParam, categorySlug } = useParams();
   const [agri, setAgri] = useState(null);
   const [crop, setCrop] = useState(null);
   const [subs, setSubs] = useState([]);
@@ -451,15 +452,15 @@ export default function CropDetail() {
       const allCrops = cropsRes.status === 'fulfilled' && Array.isArray(cropsRes.value) ? cropsRes.value : [];
       const allSubs = subsRes.status === 'fulfilled' && Array.isArray(subsRes.value) ? subsRes.value : [];
 
-      const matchedAgri = allAgri.find((a) => Number(a.id) === Number(agriId));
-      const matchedCrop = allCrops.find((c) => Number(c.id) === Number(cropId));
-      // console.log(`[MATCH] agriId=${agriId} → ${matchedAgri?.title || 'NOT FOUND'}`);
-      // console.log(`[MATCH] cropId=${cropId} → ${matchedCrop?.title || 'NOT FOUND'}`);
+      const matchedCrop = categorySlug
+        ? allCrops.find((c) => getCropSlug(c.title) === categorySlug)
+        : allCrops.find((c) => Number(c.id) === Number(cropIdParam));
+      const lookupAgriId = categorySlug ? matchedCrop?.agri_id : agriIdParam;
+      const matchedAgri = allAgri.find((a) => Number(a.id) === Number(lookupAgriId));
       setAgri(matchedAgri);
       setCrop(matchedCrop);
 
-      const filtered = allSubs.filter((s) => Number(s.crop_id) === Number(cropId));
-      // console.log(`[MATCH] subs for cropId=${cropId} → ${filtered.length} items`);
+      const filtered = allSubs.filter((s) => Number(s.crop_id) === Number(matchedCrop?.id));
       setSubs(filtered);
 
       const deriveLabel = (seg) => {
@@ -485,7 +486,7 @@ export default function CropDetail() {
       // console.groupEnd();
     }
     fetchData();
-  }, [agriId, cropId]);
+  }, [agriIdParam, cropIdParam, categorySlug]);
 
   useEffect(() => {
     if (matchedEndpoint === '/offline_fertilizer_recommendation_using_soil_data') {
@@ -515,6 +516,7 @@ export default function CropDetail() {
     return null;
   };
   const displayConfidence = getConfidence();
+  const effectiveCategorySlug = categorySlug || (crop ? getCropSlug(crop.title) : '');
 
   if (!crop) return (
     <div className="min-h-screen bg-emerald-50/30 dark:bg-emerald-950 mt-12">
@@ -541,7 +543,7 @@ export default function CropDetail() {
     <div className="min-h-screen bg-emerald-50/30 dark:bg-emerald-950 mt-14">
       <SEO title={crop?.title || 'Crop'} description={`Learn about ${crop?.title || 'crop'} - farming insights and best practices.`} url={window.location.pathname} />
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <Link to={`/agriculture/${agriId}`} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 border-emerald-200 dark:border-emerald-700 bg-white dark:bg-gray-800 text-[11px] font-medium text-emerald-700 dark:text-emerald-300 hover:bg-emerald-700 dark:hover:bg-emerald-200 hover:text-white dark:hover:text-emerald-700 hover:border-emerald-700 dark:hover:border-emerald-200 transition-all duration-200 mb-4 shadow-sm">
+        <Link to={`/agriculture/${agri?.id ?? agriIdParam}`} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 border-emerald-200 dark:border-emerald-700 bg-white dark:bg-gray-800 text-[11px] font-medium text-emerald-700 dark:text-emerald-300 hover:bg-emerald-700 dark:hover:bg-emerald-200 hover:text-white dark:hover:text-emerald-700 hover:border-emerald-700 dark:hover:border-emerald-200 transition-all duration-200 mb-4 shadow-sm">
           <ArrowLeft size={13} /> Back{agri?.title ? ` to ${agri.title}` : ''}
         </Link>
 
@@ -594,7 +596,7 @@ export default function CropDetail() {
                         {group.items.map((sub) => (
                           <Link
                             key={sub.id}
-                            to={authLink(`/crop/${sub.id}`)}
+                            to={authLink(`/services/${effectiveCategorySlug}/${getSubSlug(sub.title)}`)}
                             className="group block rounded-xl bg-white dark:bg-gray-800 border-2 border-emerald-200 dark:border-emerald-700 overflow-hidden hover:shadow-lg hover:border-emerald-400 dark:hover:border-emerald-400 hover:-translate-y-0.5 hover:bg-emerald-50/80 dark:hover:bg-emerald-950/40 transition-all duration-300"
                           >
                             <div className="relative">
@@ -633,7 +635,7 @@ export default function CropDetail() {
                 className="h-full"
               >
                 <Link
-                  to={authLink(`/crop/${sub.id}`)}
+                  to={authLink(`/services/${effectiveCategorySlug}/${getSubSlug(sub.title)}`)}
                   className="group block h-full rounded-2xl bg-white dark:bg-gray-800 border-2 border-emerald-200 dark:border-emerald-700 overflow-hidden hover:shadow-xl hover:border-emerald-400 dark:hover:border-emerald-400 hover:-translate-y-1 hover:bg-emerald-50/80 dark:hover:bg-emerald-950/40 transition-all duration-300"
                 >
                   <div className="relative">

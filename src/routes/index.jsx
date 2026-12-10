@@ -101,6 +101,8 @@ export default function createAppRouter(isDark, toggleTheme) {
         { path: 'agriculture/:id', element: <AgricultureDetail /> },
         { path: 'agriculture/:agriId/crop/:cropId', element: <CropDetail /> },
         { path: 'crop/:id', element: <SubCropDetail /> },
+        { path: 'services/:categorySlug', element: <CropDetail /> },
+        { path: 'services/:categorySlug/:itemSlug', element: <SubCropDetail /> },
         { path: 'pricing', element: <Pricing /> },
         { path: 'developers', element: <Developers /> },
         { path: 'api-docs', element: <ApiDocs /> },
