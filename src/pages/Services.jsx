@@ -9,6 +9,7 @@ import servicesData from '../data/services';
 import SEO from '../components/common/SEO';
 import Skeleton from '../components/common/Skeleton';
 import api from '../services/api';
+import { getCropSlug } from '../data/serviceSlugs';
 
 
 
@@ -78,7 +79,7 @@ export default function Services() {
                               <motion.button
                                 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: ci * 0.04 }}
                                 onClick={() => {
-                                  navigate(authLink(`/agriculture/${agri.id}/crop/${crop.id}`));
+                                  navigate(authLink(`/services/${getCropSlug(crop.title)}`));
                                 }}
                                 className="group w-full h-[340px] rounded-2xl bg-white dark:bg-gray-800 border border-emerald-200 dark:border-emerald-700 overflow-hidden hover:border-emerald-400 transition-all duration-300 cursor-pointer"
                               >

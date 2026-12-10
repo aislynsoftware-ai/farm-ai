@@ -5,6 +5,7 @@ import { Sprout, ArrowLeft, ArrowRight } from 'lucide-react';
 import api from '../services/api';
 import Skeleton, { DetailHeaderSkeleton, GridCardSkeleton } from '../components/common/Skeleton';
 import SEO from '../components/common/SEO';
+import { getCropSlug } from '../data/serviceSlugs';
 
 export default function AgricultureDetail() {
   const { id } = useParams();
@@ -84,7 +85,7 @@ export default function AgricultureDetail() {
                   className="h-full"
                 >
                   <Link
-                    to={`/agriculture/${id}/crop/${crop.id}`}
+                    to={`/services/${getCropSlug(crop.title)}`}
                     className="group block h-full rounded-2xl bg-white dark:bg-gray-800 border-2 border-emerald-200 dark:border-emerald-700 overflow-hidden hover:shadow-xl hover:border-emerald-400 dark:hover:border-emerald-400 hover:-translate-y-1 hover:bg-emerald-50/80 dark:hover:bg-emerald-950/40 transition-all duration-300"
                   >
                     <div className="relative">
