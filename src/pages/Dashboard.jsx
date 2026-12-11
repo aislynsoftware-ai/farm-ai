@@ -7,6 +7,7 @@ import Sidebar from '../components/dashboard/Sidebar';
 import api from '../services/api';
 import Skeleton, { DashboardWelcomeSkeleton, GridCardSkeleton } from '../components/common/Skeleton';
 import NearbyShops from '../components/common/NearbyShops';
+import { getAgriPath } from '../data/serviceSlugs';
 
 function TipCard({ tip, isOpen, onToggle }) {
   return (
@@ -322,7 +323,7 @@ export default function Dashboard() {
                     transition={{ duration: 0.35, delay: index * 0.05 }}
                   >
                     <Link
-                      to={`/agriculture/${agri.id}`}
+                      to={getAgriPath(agri)}
                       className="group block rounded-xl bg-white dark:bg-gray-800 border-2 border-emerald-200 dark:border-emerald-700 overflow-hidden hover:shadow-lg hover:border-emerald-400 dark:hover:border-emerald-400 hover:-translate-y-0.5 hover:bg-emerald-50/80 dark:hover:bg-emerald-950/40 transition-all duration-300"
                     >
                       <div className="relative overflow-hidden rounded-t-xl mt-2 mb-2">

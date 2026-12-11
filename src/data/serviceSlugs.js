@@ -27,3 +27,21 @@ export function getCropSlug(title) {
 export function getSubSlug(title) {
   return slugifyTitle(title);
 }
+
+// Clean top-level URLs for agriculture sections, e.g. /aiplant instead of /agriculture/1.
+const AGRI_SLUG_OVERRIDES = {
+  'ai plant diagnosis': 'aiplant',
+  'ai identification': 'aiidentify',
+  'ai gradings': 'aigradings',
+  'ai soil testing': 'aisoil',
+};
+
+export function getAgriSlug(title) {
+  return AGRI_SLUG_OVERRIDES[normalizeTitle(title)] || null;
+}
+
+export function getAgriPath(agri) {
+  if (!agri) return '/agriculture';
+  const slug = getAgriSlug(agri.title);
+  return slug ? `/${slug}` : `/agriculture/${agri.id}`;
+}

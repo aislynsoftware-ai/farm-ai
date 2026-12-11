@@ -5,9 +5,9 @@ import { Sprout, ArrowLeft, ArrowRight } from 'lucide-react';
 import api from '../services/api';
 import Skeleton, { DetailHeaderSkeleton, GridCardSkeleton } from '../components/common/Skeleton';
 import SEO from '../components/common/SEO';
-import { getCropSlug } from '../data/serviceSlugs';
+import { getCropSlug, getAgriSlug } from '../data/serviceSlugs';
 
-export default function AgricultureDetail() {
+export default function AgricultureDetail({ slugOverride }) {
   const { id } = useParams();
   const [agri, setAgri] = useState(null);
   const [crops, setCrops] = useState([]);
@@ -25,13 +25,15 @@ export default function AgricultureDetail() {
       const allCrops = cropsRes.status === 'fulfilled' && Array.isArray(cropsRes.value) ? cropsRes.value : [];
       const allSubs = subsRes.status === 'fulfilled' && Array.isArray(subsRes.value) ? subsRes.value : [];
 
-      const found = allAgri.find((a) => Number(a.id) === Number(id));
+      const found = id
+        ? allAgri.find((a) => Number(a.id) === Number(id))
+        : allAgri.find((a) => getAgriSlug(a.title) === slugOverride);
       setAgri(found);
-      setCrops(allCrops.filter((c) => Number(c.agri_id) === Number(id)));
+      setCrops(allCrops.filter((c) => Number(c.agri_id) === Number(found?.id)));
       setSubs(allSubs);
     }
     fetch();
-  }, [id]);
+  }, [id, slugOverride]);
 
   if (!agri) return (
     <div className="min-h-screen bg-emerald-50/30 dark:bg-emerald-950">
