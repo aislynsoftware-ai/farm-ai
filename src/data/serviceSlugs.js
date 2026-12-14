@@ -1,15 +1,16 @@
-// Manual overrides for crop titles whose auto-generated slug would be too long
-// to read comfortably in a URL. Anything not listed here falls back to an
-// auto slug (title lowercased, spaces/punctuation stripped).
+// Manual overrides for crop titles whose auto-generated slug would still be
+// too long to read comfortably in a URL. Anything not listed here falls back
+// to an auto slug (title lowercased, words joined with hyphens), e.g.
+// "Leaf Detection" -> "leaf-detection".
 const CROP_SLUG_OVERRIDES = {
-  'vegetable spinach identification': 'spinachidentification',
-  'potted plant identification': 'pottedplantid',
-  'offline crop prediction using soil data': 'cropprediction',
-  'offline fertilizer recommendation using soil data': 'fertilizerrecommendation',
-  'real time crop prediction using soil sensors': 'realtimecropprediction',
-  'fertilizer recommendation based soil data real time sensors': 'realtimefertilizer',
-  'soil test and data visualization': 'soiltest',
-  'image based soil analysis': 'soilanalysis',
+  'vegetable spinach identification': 'spinach-identification',
+  'potted plant identification': 'potted-plant-id',
+  'offline crop prediction using soil data': 'crop-prediction',
+  'offline fertilizer recommendation using soil data': 'fertilizer-recommendation',
+  'real time crop prediction using soil sensors': 'realtime-crop-prediction',
+  'fertilizer recommendation based soil data real time sensors': 'realtime-fertilizer',
+  'soil test and data visualization': 'soil-test',
+  'image based soil analysis': 'soil-analysis',
 };
 
 export function normalizeTitle(title) {
@@ -17,7 +18,7 @@ export function normalizeTitle(title) {
 }
 
 export function slugifyTitle(title) {
-  return normalizeTitle(title).replace(/\s+/g, '');
+  return normalizeTitle(title).replace(/\s+/g, '-');
 }
 
 export function getCropSlug(title) {
@@ -28,12 +29,12 @@ export function getSubSlug(title) {
   return slugifyTitle(title);
 }
 
-// Clean top-level URLs for agriculture sections, e.g. /aiplant instead of /agriculture/1.
+// Clean top-level URLs for agriculture sections, e.g. /ai-plant instead of /agriculture/1.
 const AGRI_SLUG_OVERRIDES = {
-  'ai plant diagnosis': 'aiplant',
-  'ai identification': 'aiidentify',
-  'ai gradings': 'aigradings',
-  'ai soil testing': 'aisoil',
+  'ai plant diagnosis': 'ai-plant',
+  'ai identification': 'ai-identify',
+  'ai gradings': 'ai-gradings',
+  'ai soil testing': 'ai-soil',
 };
 
 export function getAgriSlug(title) {

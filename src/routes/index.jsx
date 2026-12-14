@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router-dom';
+import { createBrowserRouter, Navigate } from 'react-router-dom';
 import RootLayout from '../layouts/RootLayout';
 import AdminLayout from '../layouts/AdminLayout';
 import Home from '../pages/Home';
@@ -99,10 +99,14 @@ export default function createAppRouter(isDark, toggleTheme) {
         { path: 'terms', element: <TermsOfService /> },
         { path: 'cookies', element: <CookiePolicy /> },
         { path: 'agriculture/:id', element: <AgricultureDetail /> },
-        { path: 'aiplant', element: <AgricultureDetail slugOverride="aiplant" /> },
-        { path: 'aiidentify', element: <AgricultureDetail slugOverride="aiidentify" /> },
-        { path: 'aigradings', element: <AgricultureDetail slugOverride="aigradings" /> },
-        { path: 'aisoil', element: <AgricultureDetail slugOverride="aisoil" /> },
+        { path: 'ai-plant', element: <AgricultureDetail slugOverride="ai-plant" /> },
+        { path: 'ai-identify', element: <AgricultureDetail slugOverride="ai-identify" /> },
+        { path: 'ai-gradings', element: <AgricultureDetail slugOverride="ai-gradings" /> },
+        { path: 'ai-soil', element: <AgricultureDetail slugOverride="ai-soil" /> },
+        { path: 'aiplant', element: <Navigate to="/ai-plant" replace /> },
+        { path: 'aiidentify', element: <Navigate to="/ai-identify" replace /> },
+        { path: 'aigradings', element: <Navigate to="/ai-gradings" replace /> },
+        { path: 'aisoil', element: <Navigate to="/ai-soil" replace /> },
         { path: 'agriculture/:agriId/crop/:cropId', element: <CropDetail /> },
         { path: 'crop/:id', element: <SubCropDetail /> },
         { path: 'services/:categorySlug', element: <CropDetail /> },

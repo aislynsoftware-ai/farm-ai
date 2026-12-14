@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Sprout, ArrowLeft, Search, Upload, ArrowRight, Leaf, Apple, Flower2, Bug, ChevronDown, ChevronUp, AlertCircle, Camera, Loader, CheckCircle, Shield, Target, ImageIcon, Droplets, AlertTriangle, FlaskConical, ShoppingCart, ExternalLink, Sparkles, Thermometer, Bluetooth, Clock, Ruler } from 'lucide-react';
 import api from '../services/api';
@@ -70,6 +70,7 @@ const soilInputFields = [
 
 export default function CropDetail() {
   const { agriId: agriIdParam, cropId: cropIdParam, categorySlug } = useParams();
+  const navigate = useNavigate();
   const [agri, setAgri] = useState(null);
   const [crop, setCrop] = useState(null);
   const [subs, setSubs] = useState([]);
@@ -454,11 +455,22 @@ export default function CropDetail() {
 
       const matchedCrop = categorySlug
         ? allCrops.find((c) => getCropSlug(c.title) === categorySlug)
+          // fall back to the old no-hyphen slug so previously indexed/bookmarked
+          // links (e.g. /services/leafdetection) still resolve
+          || allCrops.find((c) => getCropSlug(c.title).replace(/-/g, '') === categorySlug)
         : allCrops.find((c) => Number(c.id) === Number(cropIdParam));
       const lookupAgriId = categorySlug ? matchedCrop?.agri_id : agriIdParam;
       const matchedAgri = allAgri.find((a) => Number(a.id) === Number(lookupAgriId));
       setAgri(matchedAgri);
       setCrop(matchedCrop);
+
+      if (matchedCrop && categorySlug) {
+        const canonicalSlug = getCropSlug(matchedCrop.title);
+        if (canonicalSlug !== categorySlug) {
+          navigate(`/services/${canonicalSlug}`, { replace: true });
+          return;
+        }
+      }
 
       const filtered = allSubs.filter((s) => Number(s.crop_id) === Number(matchedCrop?.id));
       setSubs(filtered);

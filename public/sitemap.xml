@@ -19,127 +19,127 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/aiplant</loc>
+    <loc>https://www.farmlytai.in/ai-plant</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/aiidentify</loc>
+    <loc>https://www.farmlytai.in/ai-identify</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/aigradings</loc>
+    <loc>https://www.farmlytai.in/ai-gradings</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/aisoil</loc>
+    <loc>https://www.farmlytai.in/ai-soil</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/services/leafdetection</loc>
+    <loc>https://www.farmlytai.in/services/leaf-detection</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/services/fruitdetection</loc>
+    <loc>https://www.farmlytai.in/services/fruit-detection</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/services/vegitabledetection</loc>
+    <loc>https://www.farmlytai.in/services/vegetable-detection</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/services/flowerdetection</loc>
+    <loc>https://www.farmlytai.in/services/flower-detection</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/services/pottedplantdiagnosis</loc>
+    <loc>https://www.farmlytai.in/services/potted-plant-diagnosis</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/services/spinachidentification</loc>
+    <loc>https://www.farmlytai.in/services/spinach-identification</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/services/pottedplantid</loc>
+    <loc>https://www.farmlytai.in/services/potted-plant-id</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/services/plantidentification</loc>
+    <loc>https://www.farmlytai.in/services/plant-identification</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/services/foodidentification</loc>
+    <loc>https://www.farmlytai.in/services/food-identification</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/services/foodgradings</loc>
+    <loc>https://www.farmlytai.in/services/food-gradings</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/services/fruitgrading</loc>
+    <loc>https://www.farmlytai.in/services/fruit-grading</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/services/cropprediction</loc>
+    <loc>https://www.farmlytai.in/services/crop-prediction</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/services/fertilizerrecommendation</loc>
+    <loc>https://www.farmlytai.in/services/fertilizer-recommendation</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/services/realtimecropprediction</loc>
+    <loc>https://www.farmlytai.in/services/realtime-crop-prediction</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/services/realtimefertilizer</loc>
+    <loc>https://www.farmlytai.in/services/realtime-fertilizer</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/services/soiltest</loc>
+    <loc>https://www.farmlytai.in/services/soil-test</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.farmlytai.in/services/soilanalysis</loc>
+    <loc>https://www.farmlytai.in/services/soil-analysis</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

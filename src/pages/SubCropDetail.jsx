@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, useNavigate, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Sprout, ArrowLeft, Search, Upload, AlertCircle, Loader, Bug, Droplets, AlertTriangle, ShoppingCart, Lightbulb, CheckCircle, X, Shield, Zap, ImageIcon, Target, FlaskConical, Sparkles, ChevronDown, ChevronUp, ExternalLink, Camera } from 'lucide-react';
 import api from '../services/api';
@@ -74,6 +74,7 @@ const titleEndpoint = {
 
 export default function SubCropDetail() {
   const { id: idParam, categorySlug, itemSlug } = useParams();
+  const navigate = useNavigate();
   const [sub, setSub] = useState(null);
   const [loading, setLoading] = useState(true);
   const [file, setFile] = useState(null);
@@ -120,6 +121,9 @@ export default function SubCropDetail() {
         const subs = subsRes.status === 'fulfilled' && Array.isArray(subsRes.value) ? subsRes.value : [];
         const found = itemSlug
           ? subs.find((s) => getSubSlug(s.title) === itemSlug)
+            // fall back to the old no-hyphen slug so previously indexed/bookmarked
+            // links still resolve
+            || subs.find((s) => getSubSlug(s.title).replace(/-/g, '') === itemSlug)
           : subs.find((s) => Number(s.id) === Number(idParam));
         setSub(found || null);
         const allTips = tipsRes.status === 'fulfilled' && Array.isArray(tipsRes.value) ? tipsRes.value : [];
@@ -129,7 +133,16 @@ export default function SubCropDetail() {
           const parent = allCrops.find((c) => Number(c.id) === Number(found.crop_id));
           setAgriTitle(parent?.agri_title || '');
           setAgriLinkId(parent?.agri_id || '');
-          setCategorySlugResolved(categorySlug || (parent ? getCropSlug(parent.title) : ''));
+          const canonicalCategorySlug = parent ? getCropSlug(parent.title) : categorySlug || '';
+          setCategorySlugResolved(canonicalCategorySlug || categorySlug || '');
+
+          if (itemSlug) {
+            const canonicalItemSlug = getSubSlug(found.title);
+            if (canonicalItemSlug !== itemSlug || (canonicalCategorySlug && canonicalCategorySlug !== categorySlug)) {
+              navigate(`/services/${canonicalCategorySlug || categorySlug}/${canonicalItemSlug}`, { replace: true });
+              return;
+            }
+          }
         }
       } finally {
         setLoading(false);
