@@ -41,6 +41,7 @@ export default function ServiceCard({ service, index = 0 }) {
 
         <Link
           to="/services"
+          aria-label={`Learn more about ${service.title}`}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:gap-2.5 transition-all duration-300 group/link mt-auto"
         >
           Learn More
